@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useMemo, useRef, useState } from "react";
 import { guideSteps } from "../guideSteps";
 import {
   loadRecord, makeNoise, runKalman, metrics, KALMAN_DEFAULTS, steadyGain,
@@ -33,16 +33,16 @@ export const SimulationProvider = ({ children }) => {
   const [guideActive, setGuideActive] = useState(false);
   const [step, setStep] = useState(0);
   const [actions, setActions] = useState({});
-  const markAction = (action) => setActions((prev) => ({ ...prev, [action]: true }));
+  const markAction = (action) => {
+    setActions((prev) => ({ ...prev, [action]: true }));
+    if (currentStep?.requiredAction === action) {
+      setStep((prev) => Math.min(steps.length - 1, prev + 1));
+    }
+  };
   const resetGuideActions = () => setActions({});
   const steps = guideSteps;
   const currentStep = steps[step];
   const canProceed = !currentStep?.requiredAction || actions[currentStep.requiredAction];
-  useEffect(() => {
-    if (currentStep?.requiredAction && actions[currentStep.requiredAction]) {
-      setStep((prev) => Math.min(steps.length - 1, prev + 1));
-    }
-  }, [actions, currentStep, steps.length]);
 
   const goTo = (id) => setScrollTo({ id, t: Date.now() });
 

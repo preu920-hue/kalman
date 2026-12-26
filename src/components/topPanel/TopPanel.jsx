@@ -7,27 +7,10 @@ export const TopPanel = () => {
     setShowInstruction,
     buttonRef,
     screen,
-    guideActive,
-    setGuideActive,
-    setStep,
-    resetGuideActions,
     resetAll,
   } = useContext(SimulationContext);
 
   const toggleInstruction = () => setShowInstruction(!showInstruction);
-
-  const toggleGuide = () => {
-    if (!guideActive) {
-      resetGuideActions();
-      setStep(0);
-      setGuideActive(true);
-    } else {
-      setGuideActive(false);
-      setShowInstruction(false);
-      resetGuideActions();
-      setStep(0);
-    }
-  };
 
   return (
     <div className={styles.Container}>

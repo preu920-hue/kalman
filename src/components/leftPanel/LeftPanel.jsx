@@ -10,8 +10,6 @@ const sampleTitle = (x) => `Sample ${Math.round(x)}  ·  t = ${(x / FS).toFixed(
 
 const toXY = (arr) => arr.map((y, x) => ({ x, y }));
 
-const card = { color: "#263746", background: "#fff", borderRadius: 10, padding: "0.9rem 1.1rem", boxShadow: "0 2px 12px rgba(0,0,0,0.08)", marginTop: "1rem", textAlign: "left" };
-
 const MagGuide = () => (
   <ul style={{ margin: "0.2rem 0 0 1.1rem", lineHeight: 1.5 }}>
     <li>The magnitude response shows which frequencies are present in the signal and how strong they are: x-axis = frequency in hertz (two-sided, negative and positive), y-axis = magnitude.</li>
